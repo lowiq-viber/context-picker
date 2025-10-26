@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Mono', 'Courier New', Courier, monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #e5e5e5;
+  position: relative;
+}
+
+/* CRT Screen Effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  animation: scanline 8s linear infinite;
+}
+
+/* Subtle flicker effect */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.01);
+  pointer-events: none;
+  z-index: 9998;
+  animation: flicker 0.15s infinite;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* Retro UI Components */
+@layer components {
+  .retro-border {
+    border: 3px solid #000000;
+    box-shadow:
+      inset 0 0 0 1px #ffffff,
+      inset 0 0 0 2px #000000,
+      4px 4px 0 0 #000000;
+  }
+
+  .retro-border-thin {
+    border: 2px solid #000000;
+    box-shadow: 2px 2px 0 0 #000000;
+  }
+
+  .retro-button {
+    @apply font-mono font-bold uppercase tracking-wider;
+    @apply border-black bg-white text-black;
+    @apply px-4 py-2 transition-all;
+    border-width: 3px;
+    box-shadow: 4px 4px 0 0 #000000;
+  }
+
+  .retro-button:hover {
+    box-shadow: 2px 2px 0 0 #000000;
+    transform: translate(2px, 2px);
+  }
+
+  .retro-button:active {
+    box-shadow: 1px 1px 0 0 #000000;
+    transform: translate(3px, 3px);
+  }
+
+  .retro-input {
+    @apply font-mono bg-retro-darker text-retro-lightest;
+    @apply border-2 border-retro-mid px-3 py-2;
+    @apply focus:outline-none focus:border-retro-white;
+  }
+
+  .retro-panel {
+    @apply bg-retro-lightest border-black;
+    border-width: 3px;
+    box-shadow:
+      inset -2px -2px 0 0 #aaaaaa,
+      inset 2px 2px 0 0 #ffffff,
+      4px 4px 0 0 #000000;
+  }
+
+  .retro-panel-dark {
+    @apply bg-retro-dark border-black;
+    border-width: 3px;
+    box-shadow:
+      inset 2px 2px 0 0 #000000,
+      inset -1px -1px 0 0 #3a3a3a,
+      4px 4px 0 0 #000000;
+  }
+
+  .retro-text-glow {
+    text-shadow:
+      0 0 5px rgba(255, 255, 255, 0.5),
+      0 0 10px rgba(255, 255, 255, 0.3);
+  }
+
+  .retro-separator {
+    height: 3px;
+    background: repeating-linear-gradient(
+      90deg,
+      #000000,
+      #000000 5px,
+      transparent 5px,
+      transparent 10px
+    );
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2a2a2a;
+  border: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #aaaaaa;
+  border: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #cccccc;
+}
+
+::-webkit-scrollbar-corner {
+  background: #2a2a2a;
+}
+
+/* Markdown Content Styles */
+.markdown-content {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.markdown-content > *:first-child {
+  margin-top: 0 !important;
+}
+
+.markdown-content > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+.markdown-content ul {
+  list-style-position: outside;
+}
+
+.markdown-content ul > li::before {
+  content: '▪';
+  margin-right: 0.5rem;
+  color: #000000;
+  font-weight: bold;
+}
+
+.markdown-content code {
+  font-family: 'IBM Plex Mono', 'Courier New', Courier, monospace;
+}
+
+.markdown-content pre {
+  overflow-x: auto;
+}
+
+.markdown-content a {
+  word-break: break-word;
+}
+
+.markdown-content img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 0 #000000;
+  margin: 0.5rem 0;
+}
+
+/* KaTeX 수식 스타일링 */
+.markdown-content .katex {
+  font-size: 1.1em;
+}
+
+.markdown-content .katex-display {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #f5f5f5;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 0 #000000;
+  overflow-x: auto;
+}
+
+/* 체크박스 스타일 */
+.markdown-content input[type="checkbox"] {
+  accent-color: #000000;
+  width: 14px;
+  height: 14px;
+  cursor: default;
+}
+
+/* 코드 블록 개선 */
+.markdown-content pre code {
+  display: block;
+  line-height: 1.5;
+}
+
+/* 테이블 호버 효과 */
+.markdown-content table tbody tr:hover {
+  background: #f5f5f5;
+}
+
+/* 인용구 아이콘 */
+.markdown-content blockquote::before {
+  content: '"';
+  font-size: 2em;
+  line-height: 0;
+  vertical-align: -0.4em;
+  margin-right: 0.25em;
+  color: #000000;
+  font-weight: bold;
+}
+
+/* Mermaid 다이어그램 스타일 */
+.markdown-content .mermaid {
+  background: white;
+}

@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/main",
+    "rootDir": "./src"
+  },
+  "include": [
+    "src/main/**/*",
+    "src/preload/**/*",
+    "src/shared/**/*"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules",
+    "src/main/llm-providers/core/api/providers/oca.ts",
+    "src/main/llm-providers/core/api/providers/sapaicore.ts",
+    "src/main/llm-providers/core/api/providers/vscode-lm.ts",
+    "src/main/llm-providers/providers/contextpicker.ts",
+    "src/main/llm-providers/providers/oca.ts",
+    "src/main/llm-providers/providers/sapaicore.ts",
+    "src/main/llm-providers/shared/proto-conversions",
+    "src/renderer"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "baseUrl": ".",
+    "experimentalDecorators": true,
+    "useUnknownInCatchVariables": false,
+    "paths": {
+      "@/*": ["src/main/llm-providers/*"],
+      "@llm-providers/*": ["src/main/llm-providers/*"],
+      "@shared/*": ["src/main/llm-providers/shared/*"],
+      "@utils/*": ["src/main/llm-providers/utils/*"],
+      "@core/*": ["src/main/llm-providers/core/*"],
+      "@integrations/*": ["src/main/llm-providers/integrations/*"],
+      "@hosts/*": ["src/main/llm-providers/hosts/*"],
+      "@services/*": ["src/main/llm-providers/services/*"],
+      "@config": ["src/main/llm-providers/config.ts"],
+      "@registry": ["src/main/llm-providers/registry.ts"]
+    },
+    "types": ["node"]
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "src/renderer", "src/main/llm-providers/shared/proto-conversions"]
+}
